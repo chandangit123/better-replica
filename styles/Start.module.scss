@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root {
+  --primary: #00b67a;
+  --secondary: #009b68;
+  --gray: #6b7280;
+  --bg: #f0fdf4;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+.start {
+  min-height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(160deg, #f0fdf4 0%, #e6f8ef 100%);
+  padding: 2rem;
+}
+
+.formWrapper {
+  max-width: 600px;
+  width: 100%;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Progress Bar */
+.progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--gray);
+
+  .bar {
+    flex: 1;
+    height: 6px;
+    background: #e5e7eb;
+    margin: 0 1rem;
+    border-radius: 9999px;
+    overflow: hidden;
+  }
+
+  .fill {
+    width: 33%;
+    height: 100%;
+    background: var(--primary);
+    border-radius: 9999px;
+    transition: width 0.5s ease;
+  }
+
+  .stepActive {
+    color: var(--primary);
+  }
+}
+
+/* Form Card with neumorphism */
+.formCard {
+  background: #f9fff9;
+  padding: 3rem 2.5rem;
+  border-radius: 25px;
+  box-shadow: 8px 8px 16px rgba(0,0,0,0.06),
+              -8px -8px 16px rgba(255,255,255,0.9);
+  text-align: center;
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--secondary);
+  }
+
+  p {
+    color: var(--gray);
+    margin-bottom: 2rem;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+
+    label {
+      display: block;
+      text-align: left;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border-radius: 15px;
+      border: none;
+      background: #f0fdf4;
+      box-shadow: inset 4px 4px 6px rgba(0,0,0,0.05),
+                  inset -4px -4px 6px rgba(255,255,255,0.7);
+      font-size: 1rem;
+      transition: all 0.3s ease;
+
+      &:focus {
+        outline: none;
+        box-shadow: inset 2px 2px 4px rgba(0,0,0,0.1),
+                    inset -2px -2px 4px rgba(255,255,255,0.8),
+                    0 0 10px rgba(0,182,122,0.3);
+      }
+    }
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  /* Gradient CTA Button */
+  .cta {
+    margin-top: 1.5rem;
+    padding: 0.95rem 0;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(0,182,122,0.3);
+
+    &:hover {
+      background: linear-gradient(90deg, var(--secondary), var(--primary));
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 6px 20px rgba(0,182,122,0.4);
+    }
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+  .formCard {
+    padding: 2rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .progress {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+
+    .bar {
+      width: 100%;
+      margin: 0.5rem 0;
+    }
+  }
+}
